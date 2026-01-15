@@ -1,0 +1,22 @@
+kind: DaemonSet
+apiVersion: apps/v1
+metadata:
+  name: pod-daemon
+  namespace: nginx
+
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+
+  template:
+    metadata:
+      labels: 
+        app: nginx
+
+    spec:
+      containers:
+        - name: nginx-pod
+          image: nginx:latest
+          ports:
+            - containerPort: 80
